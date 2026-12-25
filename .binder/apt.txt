@@ -8,10 +8,3 @@ mesa-vulkan-drivers
 xvfb
 ffmpeg
 fonts-dejavu-core
-
-# manimpango (Pango) and pycairo ship source-only on Linux, so pip builds
-# them here: compiler, pkg-config and the Pango/Cairo headers.
-build-essential
-pkg-config
-libpango1.0-dev
-libcairo2-dev

@@ -18,11 +18,6 @@ git sparse-checkout set \
     '/README.md' '/LICENSE' '/requirements.txt' '/llms.txt' '/AGENTS.md'
 git checkout --quiet "$RTM_COMMIT"
 
-# pycairo has no Linux wheels and its meson-python backend looks for a `meson`
-# executable on PATH (pip's isolated build env installs the module but its
-# entry point is not picked up), and meson needs ninja: provide both.
-pip install --no-cache-dir meson ninja
-
 pip install --no-cache-dir ".[typst]"
 
 cd "$HOME"

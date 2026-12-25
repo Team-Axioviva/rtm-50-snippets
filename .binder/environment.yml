@@ -1,0 +1,9 @@
+name: rtm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  # pycairo and manimpango ship no Linux wheels; conda-forge has binaries.
+  - pycairo
+  - manimpango
