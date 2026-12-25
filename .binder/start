@@ -1,0 +1,13 @@
+#!/bin/bash
+# real-time-manim's Linux backend opens an X11 (XCB) window even when it
+# records hidden, so give the container a virtual display and pass DISPLAY on
+# to Jupyter and every kernel it spawns.
+if [ -z "${DISPLAY:-}" ]; then
+    Xvfb :99 -screen 0 1920x1080x24 -ac -nolisten tcp >/tmp/xvfb.log 2>&1 &
+    export DISPLAY=:99
+    for _ in $(seq 1 50); do
+        [ -S /tmp/.X11-unix/X99 ] && break
+        sleep 0.1
+    done
+fi
+exec "$@"

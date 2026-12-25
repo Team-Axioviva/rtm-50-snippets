@@ -1,0 +1,10 @@
+# real-time-manim's Linux backend renders through Vulkan on an X11 (XCB)
+# window: Vulkan loader + XCB runtime, a software Vulkan driver (Mesa
+# lavapipe, no GPU in the container), a virtual display (see start),
+# ffmpeg for the MP4 encoder, and a font for Text/MathTex.
+libvulkan1
+libxcb1
+mesa-vulkan-drivers
+xvfb
+ffmpeg
+fonts-dejavu-core

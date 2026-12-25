@@ -1,0 +1,25 @@
+#!/bin/bash
+# real-time-manim 2.0.14 (the first release with the Linux X11/XCB backend) is
+# not on PyPI yet, and its repository carries ~300 MB of wiki media next to
+# the package, so fetch only the installable tree at a pinned commit with a
+# sparse clone and install it into the notebook environment.
+set -euo pipefail
+
+RTM_COMMIT=30568d7d1fb576658ee56addc39fd5af7ad837c2
+
+SRC="$(mktemp -d)"
+git clone --quiet --filter=blob:none --no-checkout \
+    https://github.com/Team-Axioviva/real-time-manim.git "$SRC"
+cd "$SRC"
+git sparse-checkout init --no-cone
+git sparse-checkout set \
+    '/real_time_manim/' '/native/' '/manim-stubs/' '/scripts/' '/readmes/' \
+    '/RTM-Wiki/agent/' '/pyproject.toml' '/setup.py' '/MANIFEST.in' \
+    '/README.md' '/LICENSE' '/requirements.txt' '/llms.txt' '/AGENTS.md'
+git checkout --quiet "$RTM_COMMIT"
+
+pip install --no-cache-dir ".[typst]"
+
+cd "$HOME"
+rm -rf "$SRC"
+python -c "import real_time_manim; print('real-time-manim', real_time_manim.__version__)"

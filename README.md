@@ -1,5 +1,7 @@
 # RTM — 50 Snippets
 
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Team-Axioviva/rtm-50-snippets/HEAD?urlpath=lab/tree/notebooks/01_square_to_circle.ipynb)
+
 50 tiny, self-contained [**real-time-manim**](https://github.com/axioviva/real-time-manim) scenes.
 Each file is one idea, ~35 lines, fully commented, and renders a short MP4 on its own —
 no project structure, no shared helpers, nothing to configure. Open any file, read the
@@ -57,6 +59,18 @@ jupyter notebook notebooks/01_square_to_circle.ipynb
 Run the single code cell — the video lands in `notebooks/outputs/` and plays
 right in the notebook. All 50 notebooks are generated from `snippets/*.py` by
 `python scripts/build_notebook.py`, so the `.py` files stay the source of truth.
+
+## Run in your browser (Binder)
+
+[Launch Binder →](https://mybinder.org/v2/gh/Team-Axioviva/rtm-50-snippets/HEAD?urlpath=lab/tree/notebooks/01_square_to_circle.ipynb)
+· [browse all notebooks](https://mybinder.org/v2/gh/Team-Axioviva/rtm-50-snippets/HEAD?urlpath=lab/tree/notebooks)
+
+`.binder/` builds the environment for you: Python 3.12, Vulkan + XCB runtime
+packages, Mesa's software Vulkan driver (lavapipe), ffmpeg, and a virtual X
+display started before Jupyter (`start`) — real-time-manim's Linux backend
+needs an X11 display even when recording hidden. Because rendering is in
+software there, the first render takes a few seconds; a local install with a
+GPU is the fast path.
 
 ## The shape of every snippet
 
